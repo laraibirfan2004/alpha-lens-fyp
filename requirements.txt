@@ -1,0 +1,8 @@
+streamlit
+google-genai
+yfinance
+newsapi-python
+python-dotenv
+pypdf
+docx2txt
+Pillow
