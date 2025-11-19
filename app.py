@@ -10,7 +10,8 @@ load_dotenv()
 
 # Page config
 try:
-    logo_img = Image.open("C:\\Users\\PMLS\\Downloads\\LOGO.png")
+    # Ensure this path is correct for your local machine
+    logo_img = Image.open("LOGO.png")
     page_icon = logo_img
 except:
     page_icon = "📊"
@@ -21,19 +22,19 @@ st.set_page_config(
     layout="wide"
 )
 
-# --- CUSTOM DARK DASHBOARD CSS ---
+# --- CUSTOM WHITE THEME CSS ---
 st.markdown("""
     <style>
     /* 1. MAIN LAYOUT & BACKGROUND */
     .stApp {
-        background-color: #0E1117;
-        color: #FFFFFF;
+        background-color: #FFFFFF;
+        color: #1F2937; /* Dark Gray/Black for text visibility */
     }
     
     /* 2. SIDEBAR */
     section[data-testid="stSidebar"] {
-        background-color: #161B22;
-        border-right: 1px solid #21262D;
+        background-color: #F9FAFB; /* Very light gray */
+        border-right: 1px solid #E5E7EB;
     }
     
     /* 3. HEADERS */
@@ -41,67 +42,94 @@ st.markdown("""
         font-family: 'Segoe UI', sans-serif;
         font-size: 2.5rem;
         font-weight: 700;
-        color: #2ECC71; /* Alpha Lens Teal */
+        color: #12b982; /* The requested Green */
         margin-bottom: 0.5rem;
     }
     
     .sub-header {
         font-size: 1rem;
-        color: #8B949E;
+        color: #6B7280; /* Neutral Gray */
         margin-bottom: 2rem;
+    }
+    
+    h1, h2, h3 {
+        color: #111827 !important; /* Black headings */
     }
 
     /* 4. INPUT FIELDS */
     .stTextInput input, .stSelectbox div, .stMultiSelect div {
-        background-color: #0D1117 !important;
-        color: #E6EDF3 !important;
-        border: 1px solid #30363D !important;
-        border-radius: 6px;
+        background-color: #FFFFFF !important;
+        color: #1F2937 !important;
+        border: 1px solid #D1D5DB !important; /* Light Gray border */
+        border-radius: 8px;
     }
     .stTextInput input:focus {
-        border-color: #2ECC71 !important;
+        border-color: #12b982 !important;
+        box-shadow: 0 0 0 1px #12b982 !important;
+    }
+    
+    /* Labels for inputs */
+    .stTextInput label, .stSelectbox label {
+        color: #374151 !important;
     }
 
-    /* 5. BUTTONS */
+    /* 5. BUTTONS (Matching your image) */
     .stButton>button {
-        background-color: #1F4025; /* Dark Green */
-        color: #2ECC71; /* Logo Teal */
-        border: 1px solid #2ECC71;
-        border-radius: 6px;
+        background-color: #12b982; /* Requested Color */
+        color: #FFFFFF;
+        border: none;
+        border-radius: 8px; /* Rounded like the images */
         font-weight: 600;
         width: 100%;
+        padding: 0.5rem 1rem;
         transition: all 0.3s;
+        box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
     }
     .stButton>button:hover {
-        background-color: #2ECC71;
-        color: #0E1117;
-        box-shadow: 0 0 10px rgba(46, 204, 113, 0.2);
+        background-color: #0e9f6e; /* Slightly darker on hover */
+        color: #FFFFFF;
+        box-shadow: 0 4px 6px -1px rgba(18, 185, 130, 0.3);
     }
     
     /* 6. CHAT MESSAGES */
     .stChatMessage {
-        background-color: #161B22;
-        border: 1px solid #30363D;
-        border-radius: 6px;
+        background-color: #F3F4F6; /* Light gray bubbles */
+        border: 1px solid #E5E7EB;
+        border-radius: 12px;
+        color: #1F2937;
+    }
+    
+    /* User message differentiation (optional tweaks depending on Streamlit version) */
+    div[data-testid="stChatMessage"] {
+        background-color: #F9FAFB;
     }
 
     /* 7. SUCCESS BOX */
     .success-box {
-        background-color: #1F4025; 
-        color: #7EE787; 
+        background-color: #ECFDF5; /* Very light green background */
+        color: #065F46; /* Dark green text */
         padding: 15px;
-        border-radius: 6px;
-        border: 1px solid #238636;
+        border-radius: 8px;
+        border: 1px solid #12b982;
         margin-top: 10px;
         margin-bottom: 20px;
         font-family: monospace;
     }
     
-    /* 8. CENTER IMAGE UTILITY */
-    .logo-container {
-        display: flex;
-        justify_content: center;
+    /* 8. INFO BOX (When no doc uploaded) */
+    .info-box {
+        background-color: #FFFFFF;
+        border: 1px dashed #9CA3AF;
+        padding: 15px;
+        border-radius: 8px;
+        color: #6B7280;
         margin-bottom: 20px;
+    }
+
+    /* 9. EXPANDER */
+    .streamlit-expanderHeader {
+        color: #1F2937 !important;
+        background-color: #FFFFFF !important;
     }
     </style>
     """, unsafe_allow_html=True)
@@ -148,15 +176,15 @@ with st.sidebar:
             st.warning("⚠️")
             
     with text_col:
-        # 'margin: 0' and 'padding-top' align the text with the image center
+        # UPDATED COLOR to #12b982
         st.markdown("""
-            <h3 style='color: #2ECC71; margin: 0; padding-top: 8px; font-size: 1.6rem; white-space: nowrap;'>
+            <h3 style='color: #12b982; margin: 0; padding-top: 8px; font-size: 1.6rem; white-space: nowrap;'>
                 Alpha Lens
             </h3>
         """, unsafe_allow_html=True)
     
     # Subtitle underneath
-    st.markdown("<p style='color: #8B949E; font-size: 0.8rem; margin-top: -10px;'>AI That Speaks Finance</p>", unsafe_allow_html=True)
+    st.markdown("<p style='color: #6B7280; font-size: 0.8rem; margin-top: -10px;'>AI That Speaks Finance</p>", unsafe_allow_html=True)
     # -----------------------
     
     st.markdown("---")
@@ -261,7 +289,7 @@ if st.session_state.document_uploaded:
     """, unsafe_allow_html=True)
 else:
     st.markdown("""
-        <div style="border: 1px solid #30363D; padding: 15px; border-radius: 6px; color: #8B949E; margin-bottom: 20px;">
+        <div class="info-box">
         ℹ️ System Ready. Please upload a document or ask a market question.
         </div>
     """, unsafe_allow_html=True)
@@ -299,7 +327,7 @@ if prompt := st.chat_input(placeholder):
 # Footer
 st.markdown("---")
 st.markdown("""
-    <div style='text-align: center; color: #8B949E; font-size: 0.8rem;'>
+    <div style='text-align: center; color: #6B7280; font-size: 0.8rem;'>
     Alpha Lens v2.0 | Air University | ⚠️ Educational Prototype
     </div>
 """, unsafe_allow_html=True)
